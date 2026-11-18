@@ -23,6 +23,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import concepts as bb  # noqa: E402  building blocks, see scripts/concepts.py
+
 ROOT = Path(__file__).resolve().parent.parent
 TERMS = ROOT / "terms"
 OUT = ROOT / "_site_src"
@@ -54,6 +57,8 @@ SHORT = {
     "2015-962": "RTTI repealed (2015/962)",
 }
 ORDER = ["2024-490", "2022-670", "886-2013", "885-2013", "2023-1804", "2026-253", "2015-962"]
+
+CONCEPTS, TERM_FOLDER = {}, {}  # filled in main()
 
 FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?(.*)\Z", re.S)
 
@@ -191,12 +196,14 @@ def page(t, version):
             ("Last revised", fm.get("modified", "—")),
             ("Relevant modes", ", ".join(fm.get("modes") or [])),
             ("mobilityDCAT-AP", ", ".join(f"<{u}>" for u in fm.get("mobility_theme") or [])),
-            ("Detailed concept model", f"<{fm['model']}>" if fm.get("model") else "")]
+            ("Detailed concept model", f"<{fm['model']}>" if fm.get("model") else ""),
+            ("Legal basis", f"[{fm['legal']['point']}, {fm['legal']['act']}]({fm['legal']['uri']})" if fm.get("legal") else "")]
     table = "| Field | Value |\n| --- | --- |\n" + "\n".join(f"| {k} | {v} |" for k, v in rows if v)
-    definition = (f"!!! abstract \"Definition\"\n    {fm['definition']}\n\n"
+    definition = (f"!!! abstract \"Definition\"\n    {bb.link_text(str(fm['definition']), CONCEPTS, TERM_FOLDER)}\n\n"
                   if fm.get("definition") else "*No definition yet.*\n\n")
     meta = "---\n" + yaml.safe_dump({"tags": tags(t)}, allow_unicode=True, sort_keys=False) + "---\n\n"
-    return (f"{meta}# {fm['label']}\n\n{banner(version)}{definition}{table}\n\n{normalize(t['body'])}\n\n---\n"
+    return (f"{meta}# {fm['label']}\n\n{banner(version)}{definition}{table}\n\n{bb.link_text(normalize(t['body']), CONCEPTS, TERM_FOLDER)}\n\n"
+            f"{bb.composition(t, CONCEPTS, TERM_FOLDER)}\n\n---\n"
             f"*NAPCORE ITS Data Dictionary {version}. Select any text on this page to comment on it.*\n")
 
 
@@ -242,6 +249,9 @@ def build(terms, version):
             (OUT / folder / f"{fm['id']}.md").write_text(page(t, version), encoding="utf-8")
         (OUT / folder / "index.md").write_text("\n".join(lst) + "\n", encoding="utf-8")
         nav.append({SHORT[folder]: [f"{folder}/index.md"] + [f"{folder}/{t['fm']['id']}.md" for t in items]})
+    if CONCEPTS:
+        pages = bb.concept_pages(OUT, CONCEPTS, terms, TERM_FOLDER, banner(version))
+        nav.append({"Building blocks": ["concepts/index.md"] + pages})
     home.append("\nOverview of all terms and their status: [All terms](all-terms.md). "
                 "Machine-readable: [itsdd.ttl](itsdd.ttl)\n")
     (OUT / "index.md").write_text("\n".join(home), encoding="utf-8")
@@ -289,11 +299,18 @@ def main():
     ap.add_argument("--check", action="store_true", help="validate only")
     args = ap.parse_args()
     terms, errors, warnings = load()
+    concepts, c_errors = bb.load(ROOT)
+    CONCEPTS.update(concepts)
+    TERM_FOLDER.update({t["fm"].get("id"): t["folder"] for t in terms})
+    c_err, c_warn = bb.validate(concepts, terms)
+    errors += c_errors + c_err
+    warnings += c_warn
     for w in warnings:
         print("warning:", w)
     for e in errors:
         print("error:", e)
-    print(f"{len(terms)} term files, {len(errors)} errors, {len(warnings)} warnings")
+    print(f"{len(terms)} term files, {sum(1 for c in concepts.values() if c['kind'] != 'external')} building blocks, "
+          f"{len(errors)} errors, {len(warnings)} warnings")
     if errors:
         sys.exit(1)
     if args.check:
@@ -301,7 +318,7 @@ def main():
     version = os.getenv("ITSDD_VERSION", "draft")
     base = os.getenv("ITSDD_BASE", "https://example.org/provisional/itsdd/")
     build(terms, version)
-    (OUT / "itsdd.ttl").write_text(turtle(terms, base, version), encoding="utf-8")
+    (OUT / "itsdd.ttl").write_text(turtle(terms, base, version) + bb.turtle(CONCEPTS, terms, base), encoding="utf-8")
     print(f"written {OUT.relative_to(ROOT)}/, itsdd.ttl and mkdocs.gen.yml")
 
 

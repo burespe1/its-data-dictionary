@@ -1,14 +1,23 @@
 ---
 id: weather-conditions--and-visibility
 label: weather conditions affecting road surface and visibility
-definition: dynamic information disseminating the prevalence of (adverse) weather conditions affecting road surface and visibility and, thus, implying accident hazards for road users.
+definition: dynamic information disseminating the prevalence of (adverse) weather conditions affecting road surface and visibility on a [[road-section]] and, thus, implying accident hazards for road users.
 category: Other types of data on the state of the network
 language: en
 status: proposed
 source: DR_EU_2022-670
+legal:
+  act: Delegated Regulation (EU) 2022/670
+  point: Annex (5)(d)
+  uri: http://data.europa.eu/eli/reg_del/2022/670/oj
+broader:
+- data-on-the-state-of-the-network
+composed_of:
+- road-section
+- road-link
+- situation-type
+- time-of-occurrence
 ---
-
->The unambiguous description of weather conditions affecting road surface and visibility requires the provision of information about the time of their occurrence, type (optionally), and affected parts of the road network.
 
 > Note: ETSI TS 102 894-2 (DE=AdverseWeatherCondition-ExtremeWeatherConditionSubCauseCode) distinguishes the following types (subcauses) of adverse **extreme weather conditions**.
 > | Code | Subcause                       |
@@ -32,4 +41,3 @@ source: DR_EU_2022-670
 >NOTE: As mentioned in the data categories related to speed limit, weather conditions can trigger an update to applicable speed limits.
 
 >Reference/additional info: https://www.etsi.org/deliver/etsi_ts/102800_102899/10289402/01.03.01_60/ts_10289402v010301p.pdf
-

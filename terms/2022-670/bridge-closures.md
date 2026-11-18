@@ -1,14 +1,25 @@
 ---
 id: bridge-closures
 label: bridge closures
-definition: dynamic information disseminating the closure of road rinks corresponding to bridges.
+definition: dynamic information disseminating the [[closure]] of [[road-link|road links]] corresponding to [[bridge|bridges]].
 category: Other types of data on the state of the network
 language: en
 status: proposed
 source: DR_EU_2022-670
+legal:
+  act: Delegated Regulation (EU) 2022/670
+  point: Annex (5)(a)
+  uri: http://data.europa.eu/eli/reg_del/2022/670/oj
+broader:
+- data-on-the-state-of-the-network
+composed_of:
+- closure
+- bridge
+- road-link
+- planned-situation
+- unplanned-situation
+- time-validity
+- time-of-occurrence
 ---
 
->Bridge closures can be discerned into planned and unplanned in a similar fashion with "road closures".
-
->Their unambiguous description requires the provision of information about their time validity (applies to planned bridge closures) or time of occurrence (applies to unplanned bridge closures).
 

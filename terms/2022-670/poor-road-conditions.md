@@ -1,16 +1,25 @@
 ---
 id: poor-road-conditions
 label: poor road conditions
-definition: dynamic information disseminating the prevalence of poor conditions on a specific segment/section of a road link (or on the entire road link).
+definition: dynamic information disseminating the prevalence of poor conditions on a [[road-section]] (or on the entire [[road-link]]).
 category: Other types of data on the state of the network
 language: en
 status: proposed
 source: DR_EU_2022-670
+legal:
+  act: Delegated Regulation (EU) 2022/670
+  point: Annex (5)(c)
+  uri: http://data.europa.eu/eli/reg_del/2022/670/oj
+broader:
+- data-on-the-state-of-the-network
+composed_of:
+- road-section
+- road-link
+- situation-type
+- time-of-occurrence
 ---
 
 >Poor road conditions may happen due to various reasons. For more details, please consult SRTI data categories.
-
->The unambiguous description of poor road conditions requires the provision of information about the time of their occurrence and type (optionally).
 
 > Note: ETSI TS 102 894-2 (DE=AdverseWeatherCondition-AdhesionSubCauseCode) distinguishes the following types (subcauses) of poor road conditions related to **low adhesion**.
 > | Code | Subcause                       |
@@ -41,4 +50,3 @@ source: DR_EU_2022-670
 >| 8          | Low visibility due to swarm of insects  |
 
 >Reference/additional info: https://www.etsi.org/deliver/etsi_ts/102800_102899/10289402/01.03.01_60/ts_10289402v010301p.pdf
-

@@ -1,19 +1,33 @@
 ---
 id: roadworks
 label: roadworks
-definition: dynamic information disseminating that roadworks take place on a specific segment/section of a road link (or on the entire road link).
+definition: dynamic information disseminating that roadworks take place on a [[road-section]] (or on the entire [[road-link]]).
 category: Crucial types of data on the state of the network
 language: en
 status: proposed
 source: DR_EU_2022-670
+legal:
+  act: Delegated Regulation (EU) 2022/670
+  point: Annex (4)(c)
+  uri: http://data.europa.eu/eli/reg_del/2022/670/oj
+broader:
+- data-on-the-state-of-the-network
+- crucial-data-types
+composed_of:
+- road-section
+- road-link
+- lane
+- planned-situation
+- unplanned-situation
+- time-validity
+- road-authority
+- road-operator
 ---
-
->Roadworks typically affect (fully or partially) individual lanes and seldom all lanes of a given direction, such that travel in this direction is still possible. In case that roadworks affect all lanes, such that travel in a given direction is no longer possible, they match with road closures.
-
->Roadworks are also discerned into planned and unplanned.
 
 >**Planned roadworks**: Correspond to **scheduled** maintenance, construction, or repair activities carried out on entire road links or specific segments/sections. Such activities are typically pre-arranged and announced in advance by local authorities or road operators to minimize traffic disturbances and enable road users plan alternative routes.\
 >**Unplanned roadworks**: Correspond to maintenance, repair, or construction activities that are undertaken **unexpectedly** and without prior scheduling. Such activities are typically initiated in response to urgent issues, such as road damage or infrastructure failures that require immediate actions.
+
+>Roadworks typically affect (fully or partially) individual lanes and seldom all lanes of a given direction, such that travel in this direction is still possible. In case that roadworks affect all lanes, such that travel in a given direction is no longer possible, they match with road closures.
 
 >The unambiguous description of roadworks requires the provision of information about their time validity (i.e., start/estimated end time - if both possible for unplanned roadworks). The provision of such information facilitates their classification into _short-term_ and _long-term_ ones.
 
@@ -28,5 +42,4 @@ source: DR_EU_2022-670
 >| 5          | Street cleaning works  |
 >| 6          | Winter service works  |
 
->Reference/additional info: TISA RTTI 5 Star Rating Scheme; https://www.etsi.org/deliver/etsi_ts/102800_102899/10289402/01.03.01_60/ts_10289402v010301p.pdf 
-
+>Reference/additional info: TISA RTTI 5 Star Rating Scheme; https://www.etsi.org/deliver/etsi_ts/102800_102899/10289402/01.03.01_60/ts_10289402v010301p.pdf
